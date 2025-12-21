@@ -68,9 +68,9 @@ public class SortingOperatorImpl implements SortingHandler {
         String result = model.handleWagon(wagonInfo);
 
         if (SpecialDestination.BUFFER.name().equals(result)) {
-            out.printf(OperatorMessage.WAGON_TO_BUFFER + "%n", wagonInfo);
+            out.printf(OperatorMessage.WAGON_TO_BUFFER + System.lineSeparator(), wagonInfo);
         } else {
-            out.printf(OperatorMessage.WAGON_ATTACHED + "%n", wagonInfo, result);
+            out.printf(OperatorMessage.WAGON_ATTACHED + System.lineSeparator(), wagonInfo, result);
         }
 
         return result;
@@ -81,9 +81,9 @@ public class SortingOperatorImpl implements SortingHandler {
         String result = model.handleLocomotive(locomotive);
 
         if (result == null) {
-            out.printf(OperatorMessage.LOCO_NO_TRAIN + "%n", locomotive);
+            out.printf(OperatorMessage.LOCO_NO_TRAIN + System.lineSeparator(), locomotive);
         } else {
-            out.printf(OperatorMessage.LOCO_ATTACHED + "%n", locomotive, result);
+            out.printf(OperatorMessage.LOCO_ATTACHED + System.lineSeparator(), locomotive, result);
         }
 
         return result;
@@ -96,7 +96,7 @@ public class SortingOperatorImpl implements SortingHandler {
         if (path == null) {
             out.println(OperatorMessage.PATH_NO_FREE);
         } else {
-            out.printf(OperatorMessage.PATH_PREPARED + "%n", path);
+            out.printf(OperatorMessage.PATH_PREPARED + System.lineSeparator(), path);
         }
 
         return path;
@@ -110,7 +110,7 @@ public class SortingOperatorImpl implements SortingHandler {
             out.println(OperatorMessage.PATH_NO_FREE);
         } else {
             allocation.forEach((p, train) ->
-                    out.printf(OperatorMessage.TRAIN_ALLOCATED + "%n", train, p)
+                    out.printf(OperatorMessage.TRAIN_ALLOCATED + System.lineSeparator(), train, p)
             );
         }
 
@@ -124,7 +124,7 @@ public class SortingOperatorImpl implements SortingHandler {
         if (result == null) {
             out.println(OperatorMessage.TRAIN_NOT_READY);
         } else {
-            out.printf(OperatorMessage.TRAIN_SENT + "%n", result);
+            out.printf(OperatorMessage.TRAIN_SENT + System.lineSeparator(), result);
         }
 
         return result;

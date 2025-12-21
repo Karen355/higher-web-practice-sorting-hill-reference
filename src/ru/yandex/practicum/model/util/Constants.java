@@ -10,8 +10,4 @@ public final class Constants {
      * Формат номеров поездов: 0001, 0002, ...
      */
     public static final String TRAIN_NUM_FORMAT = "%04d";
-
-    private Constants() {
-        // утилитарный класс
-    }
 }

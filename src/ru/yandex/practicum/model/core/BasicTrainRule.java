@@ -42,4 +42,14 @@ public class BasicTrainRule implements TrainRule {
         // Все остальные типы - всегда допустимы.
         return w != WagonType.PASSENGER || train.getWagons().isEmpty();
     }
+
+    /**
+     * Поезд готов к отправке, если:
+     * - есть локомотив
+     * - есть хотя бы один вагон
+     */
+    @Override
+    public boolean isReadyToSend(Train train) {
+        return train.getLocomotive() != null && !train.getWagons().isEmpty();
+    }
 }

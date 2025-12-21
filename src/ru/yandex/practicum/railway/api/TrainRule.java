@@ -12,4 +12,11 @@ import ru.yandex.practicum.model.core.Train;
  */
 public interface TrainRule {
     boolean canAccept(Train train, Wagon wagon);
+
+    /**
+     * Определяет, готов ли поезд к отправке.
+     * Позволяет реализовывать разные критерии готовности
+     * для разных типов поездов.
+     */
+    boolean isReadyToSend(Train train);
 }

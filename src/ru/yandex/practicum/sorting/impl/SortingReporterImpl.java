@@ -86,19 +86,19 @@ public class SortingReporterImpl implements SortingHandler {
                 .mapToInt(Integer::intValue)
                 .sum();
 
-        out.printf(ReportMessage.TOTAL_WAGONS + "%n", total);
+        out.printf(ReportMessage.TOTAL_WAGONS + System.lineSeparator(), total);
         out.println(ReportMessage.WAGON_TYPES_HEADER);
 
         for (Map.Entry<WagonType, Integer> entry : model.getWagonsByType().entrySet()) {
             out.printf(
-                    ReportMessage.WAGON_TYPE_ITEM + "%n",
+                    ReportMessage.WAGON_TYPE_ITEM + System.lineSeparator(),
                     entry.getKey(),
                     entry.getValue()
             );
         }
 
-        out.printf(ReportMessage.TRAINS_SENT + "%n", model.getTrainsSent());
-        out.printf(ReportMessage.MAX_BUFFER + "%n", model.getMaxBufferSize());
+        out.printf(ReportMessage.TRAINS_SENT + System.lineSeparator(), model.getTrainsSent());
+        out.printf(ReportMessage.MAX_BUFFER + System.lineSeparator(), model.getMaxBufferSize());
 
         out.println(ReportMessage.FOOTER);
         out.println("");

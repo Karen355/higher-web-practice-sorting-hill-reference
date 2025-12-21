@@ -36,7 +36,16 @@ public record Locomotive(String model, int maxWagons) {
         }
 
         String model = parts[0];
-        int max = Integer.parseInt(parts[1]);
+        int max;
+
+        try {
+            max = Integer.parseInt(parts[1]);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(
+                    "Некорректное количество вагонов у локомотива: " + raw,
+                    e
+            );
+        }
 
         return new Locomotive(model, max);
     }

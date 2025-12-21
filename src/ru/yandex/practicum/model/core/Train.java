@@ -84,6 +84,7 @@ public class Train {
     }
 
     public void addWagon(Wagon wagon) {
+        updateTypeIfNeeded(wagon);
         wagons.add(wagon);
     }
 
@@ -96,9 +97,12 @@ public class Train {
     }
 
     /**
-     * Обновляет тип поезда при добавлении первого НЕ пустого вагону.
+     * Обновляет тип поезда при добавлении первого НЕ пустого вагона.
+     * Внутренний инвариант поезда - не должен вызываться извне.
+     * Тип автоматически актуализируется при добавлении вагона,
+     * чтобы внешний код не управлял состоянием поезда напрямую.
      */
-    public void updateTypeIfNeeded(Wagon wagon) {
+    private void updateTypeIfNeeded(Wagon wagon) {
         if (trainType == null && wagon.getType() != WagonType.EMPTY) {
             trainType = wagon.getType();
         }
@@ -113,12 +117,13 @@ public class Train {
     }
 
     /**
-     * Поезд готов к отправке, если:
-     * - есть локомотив
-     * - есть хотя бы один вагон
+     * Проверка готовности поезда к отправке делегирована стратегии TrainRule.
+     * Это позволяет задавать разные критерии готовности для разных типов поездов
+     * (например: минимальная длина состава, ограничения для опасных грузов и т.п.)
+     * без изменения модели Train.
      */
     public boolean isReadyToSend() {
-        return locomotive != null && !wagons.isEmpty();
+        return rule.isReadyToSend(this);
     }
 
     @Override

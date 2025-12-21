@@ -77,11 +77,14 @@ public class RailYardModel implements RailYard {
         Train train = findTrainForWagon(wagon);
 
         if (train != null) {
-            train.updateTypeIfNeeded(wagon);
             train.addWagon(wagon);
 
             // если вагон лежал в буфере - убираем
             bufferPath.removeIf(w -> w.getNumber().equals(wagon.getNumber()));
+
+            // maxBufferSize отражает МАКСИМАЛЬНОЕ заполнение буфера за смену,
+            // а не текущее количество вагонов, поэтому при удалении вагонов
+            // из буфера значение намеренно не уменьшается
 
             return train.getDisplayNumber();
         }

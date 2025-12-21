@@ -1,5 +1,7 @@
 package ru.yandex.practicum.model.types;
 
+import java.util.Arrays;
+
 /**
  * Типы вагонов, используемые на сортировочной станции.
  * Код типа - это буква, которой заканчивается номер вагона.
@@ -27,13 +29,15 @@ public enum WagonType {
 
     /**
      * Преобразует букву типа вагона в соответствующее значение enum.
+     * <p>
+     * Используется Stream API для поиска соответствия.
      */
     public static WagonType fromCode(char code) {
-        for (WagonType type : values()) {
-            if (type.code == code) {
-                return type;
-            }
-        }
-        throw new IllegalArgumentException("Неизвестный тип вагона: " + code);
+        return Arrays.stream(values())
+                .filter(type -> type.code == code)
+                .findFirst()
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Неизвестный тип вагона: " + code)
+                );
     }
 }
